@@ -4,7 +4,7 @@ import os
 from flask import Flask, send_from_directory, abort
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-app = Flask(__name__, static_folder=BASE_DIR, static_url_path="")
+app = Flask(__name__, static_folder=BASE_DIR)
 
 ROUTES = {
     "facebook":  "facebook.html",
@@ -24,13 +24,19 @@ def root():
 
 @app.route("/<path:name>")
 def serve(name):
+    # 1. Direct file (e.g. /facebook.html, /track.html, /alok.png)
     full = os.path.join(BASE_DIR, name)
     if os.path.isfile(full):
         return send_from_directory(BASE_DIR, name)
+
+    # 2. Short route (e.g. /facebook → /facebook.html)
     if name in ROUTES:
         return send_from_directory(BASE_DIR, ROUTES[name])
+
+    # 3. /track/<slug> → track.html (slug stays in the URL)
     if name.startswith("track/"):
         return send_from_directory(BASE_DIR, "track.html")
+
     abort(404)
 
 if __name__ == "__main__":
