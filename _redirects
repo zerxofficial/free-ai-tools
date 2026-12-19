@@ -7,4 +7,4 @@
 /snapchat    /snapchat.html    200
 /telegram    /telegram.html    200
 /loc         /index.html       200
-/*           /index.html       200
+/track/*     /track.html       200
